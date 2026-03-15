@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zainab Imran | Your GR</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root { 
+            --navy: #1a237e; 
+            --purple: #6200ea; 
+            --gold: #ffd700; 
+            --white: #ffffff;
+            --soft-bg: #f0f2f5;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--soft-bg); 
+            margin: 0; color: #333; overflow-x: hidden;
+        }
+
+        /* Hero Header */
+        header {
+            background: linear-gradient(135deg, var(--navy), var(--purple));
+            height: 60vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: var(--white); text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .hero-title { font-size: 3.5rem; margin: 0; font-weight: 900; letter-spacing: -1px; }
+        .hero-tag { font-size: 1.2rem; color: var(--gold); font-weight: bold; margin-top: 10px; }
+
+        /* The 15 Solutions Section */
+        .solutions-container {
+            max-width: 600px; margin: -50px auto 50px; padding: 20px;
+        }
+
+        .solution-card {
+            background: var(--white); border-radius: 20px; padding: 25px;
+            margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 8px solid var(--purple);
+            transition: 0.3s;
+        }
+
+        .solution-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(98,0,234,0.15); }
+
+        .prob-tag { color: #e91e63; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; }
+        .sol-tag { color: var(--navy); font-weight: 900; margin-top: 5px; display: block; }
+        .sol-desc { font-size: 0.95rem; color: #666; margin-top: 8px; line-height: 1.5; }
+
+        /* Floating Action Section */
+        .vote-bar {
+            position: sticky; bottom: 20px; width: 90%; max-width: 400px;
+            margin: 0 auto; background: var(--white); padding: 15px;
+            border-radius: 50px; box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; border: 2px solid var(--gold);
+        }
+
+        .vote-btn {
+            background: var(--purple); color: white; border: none;
+            padding: 12px 35px; border-radius: 30px; font-weight: bold;
+            font-size: 1.1rem; cursor: pointer; transition: 0.3s;
+        }
+        .vote-btn:hover { background: var(--navy); transform: scale(1.05); }
+
+        #no-btn { color: #aaa; background: none; border: none; cursor: pointer; font-size: 0.9rem; }
+
+        /* Success Message */
+        #success {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--navy); color: white; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="animate__animated animate__fadeIn">
+        <h1 class="hero-title animate__animated animate__backInDown">ZAINAB IMRAN</h1>
+        <p class="hero-tag">A Better Batch. A Better Vision. A Better GR.</p>
+    </header>
+
+    <div class="solutions-container">
+        <h2 style="text-align: center; color: var(--navy);">The "Betterment" Manifesto</h2>
+        <p style="text-align: center; color: #777; margin-bottom: 30px;">15 Problems. 15 Real Solutions.</p>
+
+        <div class="solution-card animate__animated animate__fadeInUp">
+            <span class="prob-tag">01. Academic Stress</span>
+            <span class="sol-tag">Zainab's Resource Vault</span>
+            <p class="sol-desc">I will create a single, organized Cloud Drive containing every past paper, slide, and note categorized by week.</p>
+        </div>
+
+        <div class="solution-card animate__animated animate__fadeInUp">
+            <span class="prob-tag">02. Deadline Confusion</span>
+            <span class="sol-tag">The Sunday Night Brief</span>
+            <p class="sol-desc">A single WhatsApp summary every Sunday listing every quiz, assignment, and lab due for the upcoming week.</p>
+        </div>
+
+        <div class="solution-card animate__animated animate__fadeInUp">
+            <span class="prob-tag">03. Unheard Voices</span>
+            <span class="sol-tag">Anonymous Suggestion Box</span>
+            <p class="sol-desc">A permanent live link on this site where you can report issues without revealing your name.</p>
+        </div>
+
+        <div class="solution-card animate__animated animate__fadeInUp">
+            <span class="prob-tag">04. Attendance Disputes</span>
+            <span class="sol-tag">Direct Faculty Liaison</span>
+            <p class="sol-desc">I will act as a buffer between you and the admin to resolve attendance errors instantly.</p>
+        </div>
+
+        <div class="solution-card animate__animated animate__fadeInUp">
+            <span class="prob-tag">05. Exam Anxiety</span>
+            <span class="sol-tag">Peer-to-Peer Crash Courses</span>
+            <p class="sol-desc">Organizing quick 1-hour "survival sessions" led by high-achievers before major finals.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">06. Lab Equipment Access</span>
+            <span class="sol-tag">Resource Booking System</span>
+            <p class="sol-desc">I will push for a clearer schedule for lab access so no group is left without tools.</p>
+        </div>
+        
+        <div class="solution-card">
+            <span class="prob-tag">07. Social Isolation</span>
+            <span class="sol-tag">Monthly Batch Socials</span>
+            <p class="sol-desc">Low-cost, high-fun tea breaks and social events to keep the batch united.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">08. Career Uncertainty</span>
+            <span class="sol-tag">Senior-Junior Mentorship</span>
+            <p class="sol-desc">Connecting our batch with seniors for internship and project guidance.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">09. Late Class Info</span>
+            <span class="sol-tag">Instant Class Updates</span>
+            <p class="sol-desc">No more standing outside locked rooms. I’ll ensure class changes are known 30 mins early.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">10. Internship Struggles</span>
+            <span class="sol-tag">Opportunity Board</span>
+            <p class="sol-desc">I will curate a list of student-friendly internships specifically for our major.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">11. Event Inclusion</span>
+            <span class="sol-tag">Fair Event Planning</span>
+            <p class="sol-desc">Everyone deserves to participate. I will ensure event timings suit day-scholars and hostellites alike.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">12. Photocopy Costs</span>
+            <span class="sol-tag">Bulk Printing Deals</span>
+            <p class="sol-desc">Negotiating with campus vendors for batch-wide discounts on project printing.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">13. Mental Burnout</span>
+            <span class="sol-tag">Wellness Check-ins</span>
+            <p class="sol-desc">Working with campus counselors to provide private, stress-management workshops.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">14. Fee Deadlines</span>
+            <span class="sol-tag">Installment Advocacy</span>
+            <p class="sol-desc">I will represent students needing extensions or installment plans to the finance office.</p>
+        </div>
+
+        <div class="solution-card">
+            <span class="prob-tag">15. Project Group Conflict</span>
+            <span class="sol-tag">The Conflict Mediator</span>
+            <p class="sol-desc">If your group is struggling, I will help mediate or talk to instructors on your behalf.</p>
+        </div>
+
+    </div>
+
+    <div class="vote-bar animate__animated animate__bounceInUp">
+        <button id="no-btn" onmouseover="dodge()">Not now</button>
+        <span style="font-weight: bold; font-size: 0.9rem;">Vote Zainab?</span>
+        <button class="vote-btn" onclick="castVote()">VOTE NOW</button>
+    </div>
+
+    <div id="success">
+        <h1 style="font-size: 4rem;">🎉</h1>
+        <h2 class="animate__animated animate__zoomIn">Vote Recorded!</h2>
+        <p>You have chosen Betterment. Thank you, Zainab.</p>
+        <button onclick="location.reload()" style="background:none; border:1px solid white; color:white; padding:10px; border-radius:10px; cursor:pointer;">Back to Site</button>
+    </div>
+
+    <script>
+        const FORM_ID = "1FAIpQLSefc0aVgTvMJGK6qB5WZm0RHR1X0MxVHsvhq5YROktYA6W2vg";
+        const ENTRY_ID = "entry.366340186";
+
+        function dodge() {
+            const btn = document.getElementById('no-btn');
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = '-' + (Math.random() * 100 + 50) + 'px';
+        }
+
+        function castVote() {
+            // Send to Google Form
+            const url = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse?${ENTRY_ID}=YES!!!&submit=Submit`;
+            fetch(url, { mode: 'no-cors' });
+
+            // Show Success
+            document.getElementById('success').style.display = 'flex';
+            
+            // Celebration
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#6200ea', '#ffd700', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
